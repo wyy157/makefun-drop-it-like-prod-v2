@@ -17,6 +17,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate self-check: the entry must be a single line, 1-280 chars, UTF-8.
+    assert 1 <= len(ENTRY) <= 280, f"entry length {len(ENTRY)} out of gate"
+    assert "\n" not in ENTRY, "entry must be a single line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
